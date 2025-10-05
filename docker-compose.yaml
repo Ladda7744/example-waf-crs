@@ -1,0 +1,22 @@
+services:
+  waf:
+    image: owasp/modsecurity-crs:nginx
+    container_name: waf-nginx-crs
+    ports:
+      - "9090:80"
+    environment:
+      - MODSEC_RULE_ENGINE=On
+      - MODSEC_AUDIT_ENGINE=RelevantOnly
+      - MODSEC_AUDIT_LOG=/dev/stdout   # ✅ ให้ audit ออก stdout ดูด้วย `docker logs`
+    volumes:
+      - ./waf-nginx-crs/default.conf.template:/etc/nginx/templates/conf.d/default.conf.template:ro
+      - ./waf-nginx-crs/custom-rules/9999-custom.conf:/etc/modsecurity.d/owasp-crs/rules/9999-custom.conf:ro
+    depends_on:
+      - web
+
+
+  web:
+    build: ./web-server
+    container_name: web-server
+    ports:
+      - "9091:80"
