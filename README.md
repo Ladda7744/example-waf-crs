@@ -14,3 +14,4 @@ curl -i "http://localhost:9090/?q=hello"                                  # expe
 curl -i "http://localhost:9090/?q=1+UNION+SELECT+password+FROM+users"     # expect 403
 docker exec -it waf-nginx-crs sh -c 'tail -n 80 /var/log/modsecurity/audit.log'
 ```
+# example-waf-crs
